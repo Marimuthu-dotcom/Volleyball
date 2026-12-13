@@ -1,0 +1,6 @@
+{
+  "name": "Location-Based Volleyball Attendance and Monitoring System",
+  "description": "GPS-verified volleyball ground attendance, multi-session activity tracking, live court monitoring, analytics, and team management platform.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

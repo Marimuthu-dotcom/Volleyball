@@ -1,0 +1,1498 @@
+# Build a Complete Location-Based Volleyball Attendance and Monitoring System
+
+## 1. Project Overview
+
+Build a complete, modern, responsive web application named **Location-Based Volleyball Attendance and Monitoring System**.
+
+This application must be more than a simple attendance tracker. It should function as a complete volleyball ground attendance, player activity tracking, and management platform.
+
+The main purpose is to allow volleyball players to record their arrival and departure from the ground using GPS location verification.
+
+The system must support multiple arrivals and departures by the same player on the same day. It must also provide administrators with real-time attendance monitoring, player management, attendance analytics, individual player performance analysis, ground configuration, notifications, and reports.
+
+There are two main user roles:
+
+1. **Admin** – Manages the complete application.
+2. **Player** – Records attendance and views personal activity.
+
+An important requirement is that one account can have both Admin and Player permissions. The Admin must also be able to participate as a normal Player without creating a second account.
+
+---
+
+# 2. Mandatory Development Instructions
+
+Follow these instructions throughout development.
+
+### Project structure
+
+Create two independent folders inside one root project folder:
+
+- `Frontend/`
+- `Backend/`
+
+The Frontend and Backend must remain separate projects with their own `package.json` files.
+
+### Frontend requirements
+
+Build the complete frontend, including:
+
+- All pages and layouts.
+- All reusable components.
+- All navigation.
+- All forms and validations.
+- All buttons and interactions.
+- All dashboard functionality.
+- All charts and analytics.
+- All filters and search functionality.
+- All responsive layouts.
+- All loading, empty, success, and error states.
+- All API integration code.
+- All GPS and map interactions.
+- All real-time UI updates.
+
+Do not create a frontend consisting of static screens. Every visible control must have a meaningful interaction.
+
+### Backend requirements
+
+Do not build a complete, complicated backend business-logic implementation.
+
+Only implement the backend components necessary for:
+
+- Connecting the Frontend to the Backend.
+- Connecting the Backend to the existing MySQL database.
+- Providing the required REST API endpoints.
+- Executing the required database queries.
+- Handling basic authentication and authorization integration.
+- Supporting basic Socket.IO connectivity and events.
+- Returning structured responses to the Frontend.
+
+**Important database instruction:**
+
+I have already attached the required database SQL files and queries inside the `Backend` folder.
+
+Before creating or modifying database structures:
+
+1. Inspect the complete existing Backend folder.
+2. Identify all existing SQL files, database queries, table definitions, and relationships.
+3. Understand the existing database structure.
+4. Reuse the existing tables and queries wherever possible.
+5. Do not create duplicate tables or unnecessarily change existing column names.
+6. If a required feature cannot be supported by the existing database, clearly identify the missing requirement before proposing a minimal database change.
+
+Do not replace the existing database design with an unrelated schema.
+
+### Technology restrictions
+
+**Frontend**
+- React.js
+- Vite
+- JavaScript only.
+- Tailwind CSS v4.
+- Axios for all HTTP requests.
+- React Router.
+- Recharts for charts.
+- Socket.IO Client for real-time updates.
+- Browser Geolocation API for GPS.
+- Leaflet with OpenStreetMap for interactive maps.
+- Lucide React for icons.
+
+**Backend**
+- Node.js
+- Express.js
+- MySQL
+- Axios-compatible REST API responses.
+- Socket.IO.
+
+Do not use TypeScript. Do not create `.ts` or `.tsx` files.
+
+Do not use the native `fetch()` API. Use Axios for frontend HTTP requests.
+
+Use environment variables for configuration. Never hardcode database credentials, secrets, or API keys.
+
+---
+
+# 3. Application Design and User Experience
+
+Create a professional, modern, premium-looking web application.
+
+The design should feel like a real sports management SaaS platform rather than a basic college project.
+
+### Design requirements
+
+- Clean and modern dashboard.
+- Minimal visual clutter.
+- Professional typography.
+- Consistent spacing and alignment.
+- Responsive sidebar navigation.
+- Well-designed cards.
+- Clear data visualization.
+- Professional tables.
+- Smooth but subtle transitions.
+- Useful hover and active states.
+- Proper confirmation dialogs.
+- Consistent icon usage.
+- Clear status indicators.
+
+Use Roboto as the primary font.
+
+Use Lucide outline icons.
+
+Use a restrained visual design with minimal glass effects. Avoid excessive gradients, unnecessary animations, and oversized decorative elements.
+
+Use consistent status colors:
+
+- Green: Present, successful, active.
+- Orange: Pending, warning, attention required.
+- Red: Failed, rejected, critical.
+- Grey: Inactive, unavailable, neutral.
+
+The application must be fully responsive on desktop, tablet, and mobile.
+
+### Application shell
+
+Create:
+
+- Sidebar navigation.
+- Top navigation bar.
+- Page title and description.
+- Notification icon.
+- User profile menu.
+- Role/view switcher where applicable.
+- Main content area.
+
+The sidebar should support collapsing and expanding.
+
+On mobile, use an appropriate mobile navigation drawer.
+
+---
+
+# 4. Authentication and User Permissions
+
+Create authentication pages and the required frontend authentication workflow.
+
+### Authentication pages
+
+- Login.
+- Player invitation/registration.
+- Forgot password.
+- Reset password.
+- Unauthorized access page.
+- Not found page.
+
+### Role management
+
+Support:
+
+- Admin.
+- Player.
+
+One user can have both permissions.
+
+The Admin account must have the ability to switch between:
+
+- Admin View.
+- Player View.
+
+When switching to Player View, the Admin should see the same personal attendance interface as any other player.
+
+Do not create separate accounts for the Admin's personal attendance.
+
+### Permission restrictions
+
+Admin:
+- Access all management modules.
+- View all players.
+- View all attendance records.
+- Modify permitted system settings.
+- Access all analytics and reports.
+
+Player:
+- View only their own attendance.
+- Create their own attendance sessions.
+- View personal analytics.
+- Update permitted profile information.
+- Receive notifications.
+
+Players must not be able to access Admin pages by manually entering URLs.
+
+The frontend should implement protected routes, while the backend should enforce the actual permissions.
+
+---
+
+# 5. Player Dashboard
+
+Create a dedicated Player Dashboard.
+
+The Player should immediately understand:
+
+- Whether they are currently present.
+- Whether an attendance session is active.
+- Their arrival and departure history.
+- How much time they have spent at the ground.
+- Their recent attendance activity.
+
+### Dashboard components
+
+Display:
+
+1. Today's attendance status.
+2. Current attendance duration.
+3. Total completed sessions today.
+4. Total time spent at the ground today.
+5. Recent attendance history.
+6. Personal attendance statistics.
+7. Recent notifications.
+8. Upcoming or current group announcements.
+
+### Attendance Toggle Button
+
+This is one of the most important components of the application.
+
+Create a large, clear, interactive attendance toggle.
+
+When the player is not present:
+
+- Display an OFF/Not Present state.
+- Provide an option to turn ON attendance.
+
+When the player is present:
+
+- Display an ON/Present state.
+- Show the active session's arrival time.
+- Show the current recorded session duration.
+- Provide an option to turn OFF attendance.
+
+Use clear visual states and confirmation messages.
+
+Do not allow a second active attendance session while the first one is still active.
+
+---
+
+# 6. GPS-Based Attendance Verification
+
+Every new arrival must pass location verification.
+
+### Arrival workflow
+
+When a Player presses ON:
+
+1. Request browser location permission if not already granted.
+2. Obtain a fresh GPS location using the Browser Geolocation API.
+3. Obtain latitude, longitude, and reported location accuracy.
+4. Retrieve the currently configured volleyball ground location and permitted radius.
+5. Calculate the distance between the player's location and the ground.
+6. Check whether the player is within the permitted radius.
+7. Check whether the location accuracy is acceptable.
+8. If valid, submit the attendance request through Axios.
+9. Display successful arrival confirmation.
+10. Update the Player Dashboard and Admin Dashboard.
+
+Default permitted radius: **50 meters**.
+
+The Admin must be able to change this radius.
+
+### Location verification states
+
+Display meaningful messages for:
+
+- Location permission granted.
+- Location permission denied.
+- GPS unavailable.
+- GPS timeout.
+- Poor location accuracy.
+- Player outside the permitted radius.
+- Successful verification.
+- Server/network error.
+
+Do not display a successful attendance state until the backend confirms that the attendance record has been saved.
+
+### Important GPS limitation
+
+A website cannot guarantee continuous background GPS tracking when the browser is closed or suspended.
+
+Use fresh, user-initiated GPS readings for arrival verification.
+
+Do not pretend that the application continuously tracks a player's location.
+
+GPS verification is not perfect proof of physical presence because location spoofing is possible. Clearly separate location verification from guaranteed identity or anti-fraud verification.
+
+---
+
+# 7. Multiple Attendance Sessions Per Day
+
+This is a core requirement.
+
+A player can arrive, leave temporarily, return, and leave again on the same day.
+
+Every arrival must create a new attendance session.
+
+### Example
+
+Player Ravi:
+
+| Session | Arrival | Departure | Duration |
+|---|---|---|---|
+| 1 | 5:30 PM | 6:15 PM | 45 minutes |
+| 2 | 7:00 PM | 8:30 PM | 1 hour 30 minutes |
+
+Daily total: **2 hours 15 minutes.**
+
+### Required behaviour
+
+- Every successful ON action creates a new session.
+- Every successful OFF action closes the current session.
+- Multiple sessions per day are allowed.
+- Previous sessions must never be overwritten.
+- A player cannot have two active sessions simultaneously.
+- A completed session cannot be reopened.
+- Returning to the ground creates a new session.
+- The daily summary must calculate totals from individual sessions.
+
+### Departure workflow
+
+When the player presses OFF:
+
+1. Display a confirmation dialog.
+2. Explain that the active attendance session will be closed.
+3. Allow the player to confirm or cancel.
+4. On confirmation, submit the departure request through Axios.
+5. Record the actual manual departure timestamp.
+6. Update the Player Dashboard.
+7. Notify the Admin Dashboard through the real-time connection.
+
+Do not require the player to be within the 50-meter ground radius to mark departure. A player may already have left the ground when pressing OFF.
+
+A manual OFF action should be allowed from outside the geofence.
+
+---
+
+# 8. Automatic Attendance Expiry
+
+The system must handle situations where a player forgets to turn OFF attendance.
+
+The Admin should configure a daily attendance expiry time.
+
+Example:
+
+- Expiry time: 9:00 PM.
+- Player arrives: 5:30 PM.
+- Player forgets to turn OFF.
+- Backend automatically closes the active session at 9:00 PM.
+
+### Critical distinction
+
+Do not treat automatic expiry as the player's actual departure time.
+
+Maintain separate information for:
+
+- Actual manual departure time.
+- System-generated closure time.
+- Closure reason.
+- Attendance status.
+
+For an automatically expired session:
+
+- Actual manual departure remains unknown/null.
+- System closure time is recorded.
+- Closure reason is `AUTO_EXPIRED`.
+- Status must be visibly different from manually completed attendance.
+
+Display a status such as:
+
+- Present.
+- Completed.
+- Auto-expired.
+
+### Additional requirements
+
+- Expiry must be handled by the backend.
+- Browser closing must not close an attendance session.
+- Network disconnection must not close an attendance session.
+- Browser suspension must not close an attendance session.
+- Provide a reminder before expiry, if notifications are configured.
+- Admin should be able to review auto-expired records.
+- Admin corrections must require a reason and create an audit entry.
+
+If the player actually left at 7:00 PM but forgot OFF, the system must not claim that the player departed at 9:00 PM. The actual departure is unknown unless independently confirmed.
+
+---
+
+# 9. Admin Dashboard
+
+Create a comprehensive Admin Dashboard that acts as the central management interface.
+
+The Admin should be able to monitor the ground's attendance activity and manage the entire application.
+
+### Overall dashboard statistics
+
+Display:
+
+- Total registered players.
+- Currently present players.
+- Players not yet arrived today.
+- Completed attendance sessions today.
+- Auto-expired sessions today.
+- Total attendance sessions today.
+- Total recorded ground duration.
+- First arrival time.
+- Latest arrival time.
+
+Use visually clear statistic cards.
+
+### Current player monitoring
+
+Create a live attendance table containing:
+
+- Player name.
+- Profile image/avatar.
+- Current status.
+- Arrival time.
+- Current session duration.
+- Number of sessions today.
+- Last activity.
+- Attendance status.
+
+Provide:
+
+- Search.
+- Filters.
+- Sorting.
+- Pagination.
+- Player profile navigation.
+
+Use clear labels for active, completed, auto-expired, and inactive records.
+
+The dashboard should update when players arrive or depart without requiring a page refresh.
+
+---
+
+# 10. Overall Attendance Analytics
+
+Create a dedicated Analytics page for the Admin.
+
+Provide three date filters:
+
+- Today.
+- Last 7 Days.
+- Last 30 Days.
+
+All charts and summary cards must update based on the selected date range.
+
+### Required charts
+
+**A. Daily Arrival Analysis**
+
+Show how many players arrived at different times.
+
+Example:
+
+- 5:00 PM – 5 players.
+- 5:30 PM – 12 players.
+- 6:00 PM – 8 players.
+- 6:30 PM – 4 players.
+
+Purpose: Identify common arrival times.
+
+**B. Daily Attendance Trend**
+
+Show how many unique players attended each day.
+
+**C. Attendance Duration Analysis**
+
+Show the recorded total ground duration across selected dates.
+
+**D. Arrival and Departure Distribution**
+
+Show common arrival and departure time patterns.
+
+**E. Attendance Session Analysis**
+
+Show how many players created:
+
+- One session.
+- Two sessions.
+- Three sessions.
+- Four or more sessions.
+
+Use Recharts.
+
+Charts must have:
+
+- Useful tooltips.
+- Legends where appropriate.
+- Clear axes and labels.
+- Responsive layouts.
+- Proper empty states.
+- Date-aware filtering.
+
+Do not display hardcoded chart values as if they are real attendance data.
+
+If the backend has no records, show an empty state or clearly labelled demo data.
+
+---
+
+# 11. Individual Player Analytics
+
+The Admin should be able to select any registered player and inspect their individual attendance analytics.
+
+Create a dedicated player analytics view.
+
+### Individual statistics
+
+Display:
+
+- Total days attended.
+- Total attendance sessions.
+- Total recorded ground duration.
+- Average arrival time.
+- Average departure time.
+- Average duration per attended day.
+- Most common arrival time.
+- Attendance consistency.
+- Number of temporary departures.
+- Auto-expired sessions.
+- Attendance history.
+
+### Individual charts
+
+Create:
+
+1. Daily attendance trend.
+2. Arrival time distribution.
+3. Departure time distribution.
+4. Daily recorded duration.
+5. Weekly/monthly comparison.
+6. Attendance session count analysis.
+
+Provide date filters and comparison between different weeks or months.
+
+Important: These statistics represent recorded ground attendance, not actual volleyball playing skill or match performance.
+
+Do not label attendance duration as playing duration.
+
+---
+
+# 12. Player Management
+
+Create a complete Player Management module for the Admin.
+
+### Required features
+
+- Add/invite player.
+- View all players.
+- View player details.
+- Edit player information.
+- Search players.
+- Filter by account status.
+- Deactivate player.
+- Reactivate player.
+- Remove player from active membership.
+- View individual attendance history.
+
+### Player table
+
+Display:
+
+- Player name.
+- Profile image/avatar.
+- Contact information, where available.
+- Registration date.
+- Membership status.
+- Current attendance status.
+- Total attendance days.
+- Total recorded duration.
+- Actions.
+
+### Player account behaviour
+
+Use soft deletion or deactivation.
+
+Never permanently delete historical attendance records simply because a player is removed from active membership.
+
+Deactivated players must not be allowed to submit new attendance sessions.
+
+Use confirmation dialogs for sensitive actions.
+
+---
+
+# 13. Ground Location Management
+
+Create a Ground Settings page.
+
+The Admin must be able to:
+
+- View the currently configured ground location.
+- Select a new location using an interactive map.
+- Search for a location if supported.
+- Adjust the map marker.
+- Change the permitted radius.
+- Save the updated ground location.
+- View previous location configurations.
+
+Use Leaflet and OpenStreetMap.
+
+Display the configured radius visually around the selected ground location.
+
+The default radius is 50 meters.
+
+When the Admin changes the location, future attendance verification must use the new location.
+
+Existing attendance records must retain the configuration used when those records were created.
+
+Do not silently rewrite historical attendance records after a location change.
+
+---
+
+# 14. System Settings and Expiry Management
+
+Create a System Settings page.
+
+Include:
+
+- Daily expiry time.
+- Ground location settings.
+- Permitted GPS radius.
+- Notification preferences.
+- Attendance reminder settings.
+- Timezone configuration.
+- Other relevant system settings.
+
+The expiry time must be configurable by the Admin.
+
+Clearly display the current expiry time.
+
+When the expiry time is updated:
+
+- Show a confirmation dialog.
+- Explain whether the change applies to current active sessions or only future sessions.
+- Record the Admin action.
+- Display the last updated timestamp.
+
+Use a clearly defined policy for how existing active sessions respond to expiry configuration changes.
+
+Use the `Asia/Kolkata` timezone for the application's default display and business-day calculations, while storing timestamps consistently in the database.
+
+---
+
+# 15. Notifications and Real-Time Updates
+
+Use Socket.IO Client for real-time updates while the application is connected.
+
+### Notification events
+
+Support UI handling for:
+
+- Successful arrival.
+- Successful departure.
+- Location mismatch.
+- GPS verification failure.
+- Missed departure reminder.
+- Automatic attendance expiry.
+- Admin location update.
+- Player invitation.
+- Account deactivation/reactivation.
+- Group announcements.
+
+### Notification interface
+
+Create:
+
+- Notification icon.
+- Unread count.
+- Notification dropdown.
+- Notification history page.
+- Read/unread status.
+- Mark all as read.
+- Notification timestamps.
+
+### Real-time behaviour
+
+When a player arrives:
+
+- Update the Admin's current attendance list.
+- Update the dashboard statistics.
+- Add a notification.
+
+When a player departs:
+
+- Update their attendance status.
+- Update the Admin dashboard.
+- Update relevant statistics.
+
+Socket.IO only provides live updates while a client is connected.
+
+Do not claim that Socket.IO can deliver notifications when the browser is closed.
+
+If Web Push is implemented, make sure subscription registration and browser permission handling are actually configured. Otherwise, provide an architecture-ready notification service without pretending that background push is already working.
+
+---
+
+# 16. Group Announcements
+
+Add a Group Announcements module.
+
+Admin can create announcements such as:
+
+- Today's volleyball session starts at 5:30 PM.
+- Today's volleyball session is cancelled.
+- The ground location has changed.
+- A special tournament practice is scheduled.
+
+Players can view announcements through their dashboard and notification area.
+
+Allow the Admin to edit or deactivate announcements where appropriate.
+
+---
+
+# 17. Attendance History
+
+Create an Attendance History page for Players and Admins.
+
+### Player view
+
+Players can view only their own attendance history.
+
+Display:
+
+- Date.
+- Arrival time.
+- Departure time.
+- Session duration.
+- Session number.
+- Attendance status.
+- Closure reason, if applicable.
+
+Allow date filtering.
+
+Show a daily summary with all individual sessions.
+
+### Admin view
+
+Admin can view all players' attendance history.
+
+Provide:
+
+- Player search.
+- Date filters.
+- Status filters.
+- Session details.
+- Player-specific history navigation.
+
+---
+
+# 18. Predictions and Attendance Insights
+
+Create a Personal Insights section for Players.
+
+It may display estimated patterns based on historical attendance.
+
+Examples:
+
+- Most common arrival time.
+- Average arrival time.
+- Average time spent at the ground.
+- Weekly attendance consistency.
+- Monthly attendance trend.
+- Estimated usual arrival window.
+
+Predictions must be based on sufficient historical data.
+
+Clearly label predictions as estimates.
+
+Never present an estimated arrival time as a guaranteed future arrival.
+
+If there is insufficient historical data, explain that more attendance records are needed.
+
+---
+
+# 19. Reports and Data Export
+
+Create a Reports module for the Admin.
+
+Allow reports to be generated for:
+
+- A particular date.
+- A particular week.
+- A particular month.
+- A selected player.
+- All players.
+
+Display report summaries before export.
+
+Support CSV and Excel exports where practical.
+
+Reports should distinguish:
+
+- Manually completed sessions.
+- Automatically expired sessions.
+- Actual recorded departure times.
+- System-generated closure times.
+
+Do not treat automatic expiry as actual departure.
+
+---
+
+# 20. Audit Logs
+
+Create an Audit Logs page for the Admin.
+
+Track important administrative actions, including:
+
+- Player creation.
+- Player updates.
+- Player deactivation/reactivation.
+- Player removal.
+- Attendance corrections.
+- Ground location changes.
+- Radius changes.
+- Expiry configuration changes.
+- System setting changes.
+
+Each audit entry should display:
+
+- Admin/user responsible.
+- Action performed.
+- Related record.
+- Previous value where applicable.
+- New value where applicable.
+- Reason, if required.
+- Timestamp.
+
+Attendance corrections must preserve the original record and maintain a traceable history.
+
+Players must not be allowed to modify completed attendance records.
+
+---
+
+# 21. Application Navigation
+
+Create separate navigation experiences for Admin and Player.
+
+### Admin navigation
+
+1. Dashboard.
+2. Attendance Management.
+3. Player Management.
+4. Analytics.
+5. Individual Player Analytics.
+6. Ground Settings.
+7. System Settings.
+8. Reports.
+9. Notifications.
+10. Group Announcements.
+11. Audit Logs.
+12. Profile and Settings.
+
+### Player navigation
+
+1. Dashboard.
+2. Attendance Management.
+3. Attendance History.
+4. My Analytics.
+5. My Insights.
+6. Notifications.
+7. Group Announcements.
+8. Profile and Settings.
+
+The Admin must be able to switch between Admin View and Player View.
+
+Keep the navigation consistent and easy to understand.
+
+---
+
+# 22. Frontend Architecture and Code Organization
+
+Organize the Frontend into reusable modules.
+
+Suggested structure:
+
+```text
+Frontend/
+│
+├── public/
+│
+├── src/
+│   ├── assets/
+│   ├── components/
+│   │   ├── common/
+│   │   ├── layout/
+│   │   ├── dashboard/
+│   │   ├── attendance/
+│   │   ├── players/
+│   │   ├── analytics/
+│   │   ├── charts/
+│   │   ├── maps/
+│   │   ├── notifications/
+│   │   └── forms/
+│   │
+│   ├── pages/
+│   │   ├── auth/
+│   │   ├── admin/
+│   │   └── player/
+│   │
+│   ├── layouts/
+│   ├── hooks/
+│   ├── services/
+│   ├── context/
+│   ├── routes/
+│   ├── utils/
+│   ├── constants/
+│   ├── styles/
+│   ├── App.jsx
+│   └── main.jsx
+│
+├── .env
+├── package.json
+└── vite.config.js
+```
+
+Use reusable components rather than writing the same UI repeatedly.
+
+Separate:
+
+- API services.
+- Authentication state.
+- Attendance state.
+- Notification state.
+- Shared UI components.
+- Page-specific components.
+- Utility functions.
+
+Use React Context or another lightweight state-management approach where appropriate.
+
+Do not put all application logic inside one component.
+
+---
+
+# 23. Backend Structure and Scope
+
+Create a separate Backend folder.
+
+Suggested structure:
+
+```text
+Backend/
+│
+├── config/
+│   ├── database.js
+│   └── socket.js
+│
+├── controllers/
+├── routes/
+├── middleware/
+├── database/
+│
+├── server.js
+├── .env
+├── package.json
+└── README.md
+```
+
+The Backend is primarily an integration layer for this development phase.
+
+Implement only what is necessary to connect the frontend to the existing database and provide the required APIs.
+
+### Backend responsibilities
+
+- Establish a MySQL connection.
+- Load environment variables.
+- Configure Express.
+- Configure CORS.
+- Provide REST API routes.
+- Execute existing SQL queries.
+- Return consistent JSON responses.
+- Provide basic authentication/authorization integration.
+- Establish Socket.IO connection.
+- Support essential attendance API validation.
+- Handle errors and database failures.
+
+Do not unnecessarily implement a large business-logic architecture.
+
+However, do not move essential security rules exclusively to the frontend. The backend must enforce critical rules such as authorization, preventing duplicate active sessions, preventing unauthorized attendance changes, and processing automatic expiry.
+
+### API integration
+
+Create a centralized Axios instance in the Frontend.
+
+Use an environment variable such as:
+
+`VITE_API_BASE_URL`
+
+Do not hardcode the API base URL in individual components.
+
+Create separate API service modules for:
+
+- Authentication.
+- Players.
+- Attendance.
+- Analytics.
+- Ground settings.
+- Notifications.
+- Reports.
+- Announcements.
+- Audit logs.
+
+Use consistent API response structures.
+
+Example response format:
+
+```json
+{
+  "success": true,
+  "message": "Attendance recorded successfully",
+  "data": {}
+}
+```
+
+For failures, return an appropriate error message and HTTP status code.
+
+### Important
+
+Do not invent database column names or SQL queries without inspecting the existing SQL files.
+
+If the frontend needs an endpoint that does not yet exist, create the minimum required backend route and query using the existing database schema.
+
+---
+
+# 24. Demo Data and API Integration
+
+The frontend must be usable even if the backend is not fully implemented yet.
+
+However, distinguish clearly between:
+
+- Real data returned by the backend.
+- Temporary mock/demo data.
+- Empty database states.
+
+Do not mix demo records with real attendance records.
+
+Keep mock data in separate files or services so it can be replaced by API responses easily.
+
+Do not show fake attendance activity as real live attendance.
+
+When API endpoints are unavailable, show a clear development or connection state instead of silently pretending that operations succeeded.
+
+---
+
+# 25. Error Handling and Application States
+
+Every major module must handle:
+
+- Loading.
+- Empty data.
+- API failure.
+- Unauthorized access.
+- Network disconnection.
+- Validation errors.
+- Successful actions.
+- Confirmation dialogs.
+
+Examples:
+
+If there are no registered players, display a useful empty state with an Add Player action for Admins.
+
+If there is no attendance history, explain that attendance records will appear after the first successful arrival.
+
+If GPS permission is denied, explain how the player can enable location permission.
+
+If the backend is unavailable, show an appropriate connection error.
+
+Do not leave buttons without functionality.
+
+Do not use browser alerts for every interaction. Prefer consistent in-app dialogs, notifications, and toast messages.
+
+---
+
+# 26. Important Business Rules
+
+Treat the following rules as mandatory.
+
+1. One account can have both Admin and Player permissions.
+2. Every successful arrival creates a separate attendance session.
+3. Players can create multiple sessions per day.
+4. Every arrival must pass location verification.
+5. Manual departure must be explicitly confirmed.
+6. Players can mark departure from outside the ground radius.
+7. A player cannot have two active attendance sessions simultaneously.
+8. Completed sessions cannot be reopened by Players.
+9. Browser suspension must not automatically close attendance.
+10. Network disconnection must not automatically close attendance.
+11. Backend expiry must automatically close active sessions at the configured time.
+12. Automatic expiry must not be presented as actual departure.
+13. Historical attendance records must not be overwritten by configuration changes.
+14. Admin modifications must be recorded in audit logs.
+15. Deactivated players cannot submit new attendance.
+16. Analytics must be calculated from verified attendance records.
+17. Attendance duration must not be represented as actual volleyball playing duration.
+18. The frontend must not claim success before receiving backend confirmation.
+19. All important timestamps and date filters must follow the configured timezone.
+20. The application must distinguish manual completion from automatic system closure.
+
+---
+
+# 27. Expected Deliverables
+
+Build the complete project inside one root directory:
+
+```text
+Volleyball-Attendance-System/
+│
+├── Frontend/
+│   ├── Complete React application.
+│   ├── Complete responsive UI.
+│   ├── All pages and components.
+│   ├── All frontend interactions.
+│   ├── Axios API integration.
+│   ├── GPS verification interface.
+│   ├── Map integration.
+│   ├── Charts and analytics.
+│   └── package.json
+│
+├── Backend/
+│   ├── Express server.
+│   ├── MySQL connection.
+│   ├── Required API routes.
+│   ├── Required controllers.
+│   ├── Socket.IO connection.
+│   ├── Existing SQL integration.
+│   └── package.json
+│
+└── README.md
+```
+
+Create a README containing:
+
+- Project overview.
+- Technology stack.
+- Folder structure.
+- Prerequisites.
+- Installation instructions.
+- Environment variable configuration.
+- Database setup instructions.
+- How to start the Frontend.
+- How to start the Backend.
+- API integration details.
+- Known limitations.
+
+---
+
+# 28. Development Execution Instructions
+
+Do not try to implement everything in one unstructured component or generate incomplete placeholder screens.
+
+Follow this development order:
+
+**Phase 1 – Inspect and prepare**
+
+- Inspect the existing workspace.
+- Inspect all attached Backend SQL files.
+- Understand the database schema.
+- Create the Frontend and Backend folder structure.
+- Configure the development environment.
+
+**Phase 2 – Frontend foundation**
+
+- Configure React and Vite.
+- Configure Tailwind CSS v4.
+- Configure React Router.
+- Create the application shell.
+- Create shared UI components.
+- Create authentication and protected routes.
+
+**Phase 3 – Player functionality**
+
+- Build Player Dashboard.
+- Build attendance toggle.
+- Build GPS verification UI.
+- Build multiple attendance session history.
+- Build personal analytics.
+- Build notifications.
+
+**Phase 4 – Admin functionality**
+
+- Build Admin Dashboard.
+- Build live attendance monitoring.
+- Build Player Management.
+- Build Ground Settings.
+- Build Expiry Management.
+- Build Overall Analytics.
+- Build Individual Player Analytics.
+- Build Reports and Audit Logs.
+
+**Phase 5 – Integration**
+
+- Configure Axios.
+- Connect frontend services to backend endpoints.
+- Connect backend to MySQL.
+- Integrate Socket.IO.
+- Integrate map and GPS functionality.
+- Handle API loading and error states.
+
+**Phase 6 – Testing and quality**
+
+Test the following scenarios:
+
+1. A new player can register through an invitation.
+2. A player can successfully mark arrival inside the configured radius.
+3. A player outside the radius cannot mark arrival.
+4. A player can manually mark departure.
+5. A player can leave and return multiple times on the same day.
+6. A player cannot create two simultaneous active sessions.
+7. A forgotten departure is automatically closed by backend expiry.
+8. An auto-expired session does not display a false actual departure time.
+9. A network disconnection does not automatically close attendance.
+10. Admin can change the ground location and radius.
+11. Admin can change the expiry configuration.
+12. Admin can view overall and individual analytics.
+13. Admin can deactivate and reactivate players.
+14. Historical attendance remains available after player deactivation.
+15. Admin can switch to Player View and mark personal attendance.
+16. Unauthorized Players cannot access Admin features.
+17. Dashboard updates correctly when attendance changes.
+18. Empty database and API failure states are handled correctly.
+
+---
+
+# 29. Final Quality Requirements
+
+The finished application should look and behave like a complete, production-oriented sports attendance management platform.
+
+Prioritize:
+
+1. Accurate attendance workflows.
+2. Correct handling of multiple sessions.
+3. Reliable GPS verification interfaces.
+4. Clear distinction between manual departure and automatic expiry.
+5. Complete Admin and Player experiences.
+6. Useful analytics and visualizations.
+7. Reusable and maintainable frontend architecture.
+8. Correct integration with the existing MySQL database.
+9. Responsive and polished UI.
+10. Functional buttons, forms, filters, dialogs, and navigation.
+
+Do not sacrifice attendance accuracy just to make the dashboard look impressive.
+
+Do not generate fake backend success responses.
+
+Do not silently replace the existing database structure.
+
+Do not create unnecessary backend complexity.
+
+**The main objective is to deliver a complete, functional frontend with all required user interactions and a lightweight backend integration layer that connects it to the existing MySQL database.**
+# 30. Colour Theme, Visual Identity & Animation Guidelines
+
+The entire application must follow a consistent, premium visual identity using a **White and Orange colour theme**.
+
+This design system must be applied consistently across all pages, dashboards, components, forms, charts, navigation, dialogs, notifications, and responsive layouts.
+
+## 30.1 Primary and Secondary Colours
+
+Use the following colour system:
+
+| Purpose | Colour | Hex Code |
+|---|---|---|
+| Primary Colour | White | `#FFFFFF` |
+| Secondary Colour | Orange | `#F97316` |
+| Orange Hover | Dark Orange | `#EA580C` |
+| Light Orange Background | Soft Orange | `#FFF7ED` |
+| Primary Text | Dark Charcoal | `#1F2937` |
+| Secondary Text | Slate Grey | `#64748B` |
+| Main Background | Off White | `#F8FAFC` |
+| Card Background | White | `#FFFFFF` |
+| Border | Light Grey | `#E2E8F0` |
+| Success | Green | `#16A34A` |
+| Warning | Orange | `#F97316` |
+| Error | Red | `#DC2626` |
+| Neutral | Grey | `#94A3B8` |
+
+### Colour Application Rules
+
+- White must be the dominant colour throughout the application.
+- Orange must be the main accent colour.
+- Use orange for primary buttons, active navigation indicators, important highlights, selected tabs, and important actions.
+- Use light orange backgrounds for highlighted cards and selected states.
+- Use dark charcoal for headings and important text.
+- Use grey for secondary information and descriptions.
+- Use green, red, and orange only for meaningful status indicators.
+- Maintain sufficient contrast between text and backgrounds.
+- Avoid excessive gradients and unnecessary colour combinations.
+
+## 30.2 Component Styling
+
+Apply consistent styling to all reusable components.
+
+**Buttons**
+- Primary: Orange background with white text.
+- Secondary: White background with orange border and orange text.
+- Danger: Red background or red text.
+- Disabled: Grey background with reduced emphasis.
+- Include smooth hover, active, and disabled states.
+
+**Cards**
+- White background.
+- Subtle grey border.
+- Rounded corners between 12px and 16px.
+- Very subtle shadow.
+- Orange highlights only where necessary.
+
+**Input Fields**
+- White background.
+- Light grey border.
+- Orange focus border and focus ring.
+- Clear validation and error states.
+
+**Navigation**
+- White sidebar.
+- Dark charcoal text.
+- Orange active navigation indicator.
+- Orange outline icon for selected navigation.
+- Subtle hover background.
+
+**Tables**
+- White background.
+- Light grey separators.
+- Clear typography.
+- Orange highlights for selected rows or important values.
+
+## 30.3 SVG Illustrations and Icons
+
+Use SVG-based visuals throughout the application wherever appropriate.
+
+Requirements:
+
+- Use Lucide React outline icons for standard UI actions.
+- Use custom SVG illustrations for empty states, onboarding, attendance status, location verification, and dashboard visual elements.
+- Prefer SVG over raster images for interface illustrations.
+- SVG assets must be scalable and responsive.
+- Maintain consistent stroke width and visual style.
+- Use the White and Orange colour palette in custom illustrations.
+- Avoid mixing unrelated icon styles.
+- Do not use emoji as a replacement for professional interface icons.
+
+Examples of SVG illustrations:
+- Volleyball ground illustration.
+- Volleyball player silhouette.
+- GPS location verification illustration.
+- Attendance success illustration.
+- Empty attendance history illustration.
+- No players available illustration.
+- Location permission illustration.
+- Dashboard welcome illustration.
+
+## 30.4 Animation and Motion Design
+
+Add subtle, professional animations to improve the user experience.
+
+Animations should be purposeful and must not interfere with usability or performance.
+
+### Required animations
+
+**Application Loading**
+- Smooth loading screen.
+- Animated volleyball-themed logo if a suitable logo is created.
+- Subtle fade-in transition when entering the application.
+
+**Attendance Toggle**
+- Smooth transition between OFF and ON states.
+- Orange-to-green status transition where appropriate.
+- Animated status indicator.
+- Subtle button interaction feedback.
+
+**Dashboard**
+- Smooth card appearance.
+- Subtle number-counting animation for statistics.
+- Smooth chart rendering.
+- Gentle transitions when changing filters.
+
+**Navigation**
+- Smooth sidebar collapse and expansion.
+- Active navigation indicator transition.
+- Smooth mobile navigation drawer.
+
+**Notifications**
+- Subtle notification indicator animation.
+- Smooth dropdown appearance.
+- Small visual feedback when marking notifications as read.
+
+**Dialogs and Modals**
+- Fade-in background overlay.
+- Smooth modal entrance and exit.
+- Avoid distracting bouncing effects.
+
+## 30.5 Animation Icon Guidelines
+
+Use animated SVG or lightweight CSS animations for:
+
+- Loading indicators.
+- GPS verification.
+- Attendance ON/OFF transitions.
+- Success confirmations.
+- Notification indicators.
+- Empty-state illustrations.
+- Volleyball-themed decorative elements.
+
+Animations must be lightweight and must not introduce unnecessary dependencies.
+
+Avoid excessive animation, continuous movement, flashing effects, or distracting transitions.
+
+Support `prefers-reduced-motion` for users who prefer reduced animations.
+
+## 30.6 Charts and Data Visualization Theme
+
+Use a consistent colour palette for all Recharts visualizations.
+
+- Orange: Main attendance data.
+- Light Orange: Secondary attendance data.
+- Green: Successful or completed records.
+- Red: Failed or critical records.
+- Grey: Reference values and neutral data.
+
+Charts must remain readable and professional.
+
+Do not use random colours for different charts.
+
+## 30.7 Typography and Spacing
+
+- Use Roboto as the primary font throughout the application.
+- Maintain a consistent typography hierarchy.
+- Use clear font weights for headings, labels, and descriptions.
+- Maintain consistent spacing between components.
+- Avoid oversized headings and unnecessarily large cards.
+- Ensure readability across desktop, tablet, and mobile.
+
+## 30.8 Overall Visual Quality
+
+The final interface should resemble a premium sports management SaaS platform.
+
+Design inspiration:
+- Modern SaaS dashboards.
+- Clean sports management platforms.
+- Minimal administrative interfaces.
+- Professional data analytics dashboards.
+
+The design must feel consistent, polished, lightweight, and intuitive.
+
+**Important:** Do not change or compromise any existing business logic, database requirements, API integration, attendance workflows, or user permissions to achieve the visual design.
+
+The visual design system must complement the existing application functionality, not replace it.
+
+### Mandatory JavaScript-Only Development Rule
+
+**The entire project must be developed using JavaScript (JS) only. TypeScript is strictly prohibited.**
+
+Follow these requirements throughout the Frontend and Backend development:
+
+1. Use **JavaScript** for all application logic and functionality.
+2. Use `.js` for JavaScript files and `.jsx` for React components.
+3. Do not create `.ts`, `.tsx`, or TypeScript configuration files.
+4. Do not use TypeScript syntax, type annotations, interfaces, enums, generics, or type declarations.
+5. Do not install TypeScript-related dependencies or configure TypeScript in Vite.
+6. Use standard JavaScript ES6+ features, including `import/export`, arrow functions, async/await, destructuring, and modules.
+7. All React components must be written in JSX using JavaScript.
+8. All Backend controllers, routes, middleware, database connections, and server logic must be written in JavaScript.
+9. Use JavaScript-compatible libraries and configurations throughout the project.
+10. Before completing development, verify that no TypeScript files, syntax, or unnecessary TypeScript dependencies exist.
+
+**Important:** Do not convert any part of the project to TypeScript, even if a library, template, AI coding tool, or development convention suggests using it.
+
+**Final Requirement:** Both `Frontend/` and `Backend/` must be implemented entirely using JavaScript. The project must run without requiring TypeScript compilation or configuration.
